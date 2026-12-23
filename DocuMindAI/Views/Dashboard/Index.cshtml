@@ -1,0 +1,122 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <div>
+        <h2>Welcome to DocuMind AI</h2>
+        <p>Analyze your documents and get intelligent answers.</p>
+    </div>
+
+    <a asp-controller="Documents"
+       asp-action="Index"
+       class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Upload Document
+    </a>
+</div>
+
+<div class="row g-4 mt-2">
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="bi bi-file-earmark-pdf"></i>
+            </div>
+            <h3>@ViewBag.TotalDocuments</h3>
+            <p>Total Documents</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <h3>@ViewBag.CompletedDocuments</h3>
+            <p>Processed Documents</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="bi bi-arrow-repeat"></i>
+            </div>
+            <h3>@ViewBag.ProcessingDocuments</h3>
+            <p>Processing</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="bi bi-chat-dots"></i>
+            </div>
+            <h3>@ViewBag.TotalChats</h3>
+            <p>Conversations</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4 g-4">
+
+    <div class="col-lg-8">
+        <div class="content-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5>Recent Documents</h5>
+
+                <a asp-controller="Documents"
+                   asp-action="Index">
+                    View all
+                </a>
+            </div>
+
+            @foreach (var doc in ViewBag.RecentDocuments)
+            {
+                <div class="document-row">
+                    <div class="document-icon">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <strong>@doc.FileName</strong>
+                        <small>
+                            @doc.UploadedDate.ToLocalTime().ToString("dd MMM yyyy")
+                        </small>
+                    </div>
+
+                    <span class="status-pill">
+                        @doc.Status
+                    </span>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="content-card ai-card">
+
+            <div class="ai-icon">
+                <i class="bi bi-stars"></i>
+            </div>
+
+            <h4>Ask your documents</h4>
+
+            <p>
+                Upload your PDFs and ask questions.
+                Let AI find answers from your documents.
+            </p>
+
+            <a asp-controller="Chat"
+               asp-action="Index"
+               class="btn btn-primary w-100">
+                Start AI Chat
+            </a>
+
+        </div>
+    </div>
+
+</div>

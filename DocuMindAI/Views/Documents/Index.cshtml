@@ -1,0 +1,132 @@
+﻿@model IEnumerable<DocuMindAI.Models.Document>
+
+@{
+    ViewData["Title"] = "My Documents";
+}
+
+<div class="page-header">
+    <div>
+        <h2>My Documents</h2>
+        <p>Upload and manage your PDF documents.</p>
+    </div>
+
+    <button class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#uploadModal">
+        <i class="bi bi-upload"></i> Upload PDF
+    </button>
+</div>
+
+<div class="content-card mt-4">
+
+    <div id="uploadProgress"
+         class="alert alert-info d-none">
+        Uploading your document...
+    </div>
+
+    <div id="uploadMessage"></div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Document</th>
+                    <th>Size</th>
+                    <th>Uploaded</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            @foreach (var doc in Model)
+            {
+                <tr data-id="@doc.DocumentId">
+                    <td>
+                        <i class="bi bi-file-pdf text-danger me-2"></i>
+                        @doc.FileName
+                    </td>
+
+                    <td>
+                        @((doc.FileSize / 1024.0 / 1024.0).ToString("0.00")) MB
+                    </td>
+
+                    <td>
+                        @doc.UploadedDate.ToLocalTime().ToString("dd MMM yyyy")
+                    </td>
+
+                    <td>
+                        <span class="status-pill status-@doc.Status.ToLowerInvariant()">
+                            @doc.Status
+                        </span>
+                    </td>
+
+                    <td>
+                        @if (doc.Status == "Completed")
+                        {
+                            <a asp-controller="Chat"
+                               asp-action="Index"
+                               asp-route-documentId="@doc.DocumentId"
+                               class="btn btn-sm btn-outline-primary">
+                                Chat
+                            </a>
+                        }
+
+                        <button class="btn btn-sm btn-outline-danger delete-document"
+                                data-id="@doc.DocumentId">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Upload PDF Document</h5>
+                <button class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="file"
+                       id="pdfFile"
+                       class="form-control"
+                       accept=".pdf,application/pdf" />
+
+                <small class="text-muted">
+                    Maximum file size: 20 MB
+                </small>
+
+                <div class="progress mt-3 d-none"
+                     id="uploadBarContainer">
+                    <div class="progress-bar"
+                         id="uploadBar"
+                         style="width:0%">
+                        0%
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary"
+                        id="uploadButton">
+                    Upload and Analyze
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/documents.js"></script>
+}
